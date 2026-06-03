@@ -1,22 +1,29 @@
-" usar espacios en vez de tabs
+"gcolor thema 
+set background=light
+colorscheme wildcharm
+"mysql consulta
+nnoremap <F5> :term bash -c "mysql -u root -p'clavemanuel' < ~/Documents/javaProyect/mysql/consulta.sql"<CR>
+"paraerrar el netrw  s con : ctrl + r  seguido :  q
+nnoremap b <C-w>w
 set expandtab
 set tabstop=4
 set shiftwidth=4
 set softtabstop=4
 set autoindent
 set smartindent
-
 set ignorecase
 set nocompatible
 filetype plugin indent on
 syntax on
-vnoremap x <Esc>:tabnew \| Ex<CR>
+vnoremap x <Esc>:Ex<CR>
+vnoremap b <Esc>:tabnew<CR>
 tnoremap <silent> ;<Space> <Esc>:call append(line('.'), repeat(' ', indent('.')))<CR>ja
-nnoremap <F1> :
+tnoremap <F1> <C-\><C-n>
+
 set nowrap
 vnoremap d <Esc>$
 vnoremap s <Esc>0
-nnoremap e :History<CR>
+vnoremap k <Esc>:History!<CR>
 set foldmethod=indent
 set foldlevel=0
 set foldtext=CustomFoldText()
@@ -24,7 +31,6 @@ highlight Folded guibg=NONE guifg=NONE ctermbg=NONE ctermfg=NONE
 function! CustomFoldText()
   return '--------------------------------------------'
 endfunction
-nnoremap <CR> i
 inoremap <Tab>d =
 inoremap <Tab>a :
 inoremap <Tab>s .
@@ -53,8 +59,39 @@ inoremap <Tab>b !
 inoremap <Tab><Tab> <Right>
 nnoremap <BS> u
 nnoremap <Space> <C-r>
-
+vnoremap m <DEL><Esc>
 nnoremap ; :call ResetDefault()<CR>
+function! ResetNumberMap()
+    iunmap l
+    iunmap k
+    iunmap j
+    iunmap p
+    iunmap o
+    iunmap u
+    iunmap n
+    iunmap m
+    iunmap b
+    iunmap g
+    iunmap a
+    echo "salio modo numero "
+endfunction
+    
+function! NumberMode()
+    inoremap l 1
+    inoremap k 2
+    inoremap j 3
+    inoremap p 4
+    inoremap o 5
+    inoremap u 6
+    inoremap n 7
+    inoremap m 8
+    inoremap b 9
+    inoremap g 0
+    inoremap a <Esc>:call ResetNumberMap()<CR>a
+    echo "modo numero "
+endfunction
+inoremap <Tab><BS> <Esc>:call NumberMode()<CR>a
+
 function! ResetDefault()
     nnoremap <BS> u
     nnoremap <Space> <C-r>
@@ -63,9 +100,9 @@ endfunction
 
 inoremap ; <Esc>:call ResetDefault()<CR>
 vnoremap ; <Esc>:call ResetDefault()<CR>
-nnoremap c v
+nnoremap i v
       
-vnoremap i <Esc>:q!<CR>
+vnoremap n <Esc>:q!<CR>
 nnoremap s :w!<CR>
 nnoremap x dd
 nnoremap p <Up>
@@ -126,7 +163,7 @@ function! SmartSplitBlock()
     startinsert
 endfunction
 nnoremap n viw
-vnoremap k <Del>
+nnoremap a i
 inoremap <Tab><Space> <Esc>o
 inoremap <Tab><CR> <Esc><Right>:call SmartSplitBlock()<CR>
 nnoremap m :tabNext<CR>
@@ -542,8 +579,10 @@ function! CrearInput()
     startinsert
 endfunction
 
-
-
+function! WordMove()
+    nnoremap <BS> w
+    nnoremap <Space> b
+endfunction
 function! FinalizarInput()
     " Guardar la primera línea en una variable global
     let g:input_resultado = getline(1)
@@ -555,10 +594,11 @@ function! FinalizarInput()
 endfunction
 " Guardar la posición actual en la marca 'a'
 nnoremap d ma
-nnoremap i V`a
+nnoremap c V`a
 
 vnoremap <BS> <Esc><C-d>v
 vnoremap <Space> <Esc><C-u>v
+nnoremap e :call WordMove()<CR>
 nnoremap t :call CrearInputSingle()<CR>
 vnoremap t <Esc>:call CrearInputSingle()<CR>
 function! NetrwCreateDir()
@@ -593,4 +633,13 @@ function! NetrwCreateFile()
     edit
 endfunction
 autocmd FileType netrw nnoremap <buffer> e :call CrearInputFile()<CR>
+autocmd FileType netrw nnoremap <buffer> q :q<CR>
+autocmd FileType netrw nnoremap <buffer> o <Down>
+autocmd FileType netrw nnoremap <buffer> p k
+autocmd FileType netrw nnoremap <buffer> a :echo expand('%:p:h')<CR>
 let g:netrw_banner = 0
+nnoremap <CR> :
+" comandos 
+command! CpPath let @+ = expand('%:p') | echo "Ruta copiada al portapapeles: " . @+
+command! SelectAll normal! ggVG
+
