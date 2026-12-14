@@ -568,7 +568,13 @@ syntax on
 set termguicolors
 colorscheme mariana
 
-
+function! RemoveLastChar(str)
+    let chars = split(a:str, '\zs')
+    if !empty(chars)
+        call remove(chars, -1)
+    endif
+    return join(chars, '')
+endfunction
 function! OpenExplorerInNewTab()
     let l:dir = expand('%:p:h')
 
