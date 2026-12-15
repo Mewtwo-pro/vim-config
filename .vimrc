@@ -93,7 +93,8 @@ nnoremap <Space> <C-r>
 filetype plugin indent on
 syntax on
 nnoremap s :w!<CR>
-nnoremap x dd
+nnoremap x "_dd
+nnoremap r dd
 nnoremap p <Up>
 nnoremap o <Down>
 nnoremap q zc
@@ -290,6 +291,25 @@ endfunction
 nnoremap d ma
 nnoremap c :call ModeIdentation()<CR>V`a
 
+function! ModoBuscarOn()
+    nnoremap <BS> n
+    nnoremap <Space> N
+    echo "buscar on"
+endfunction
+vnoremap t <Esc>:call ModoBuscarOn()<CR>
+vnoremap v y/<C-r>"<CR>:call ModoBuscarOn()<CR>
+
+function! BuscarMode_full()
+    botright 1new
+    file [Buscar:]
+    setlocal buftype=nofile
+    setlocal bufhidden=wipe
+    setlocal noswapfile
+    setlocal nobuflisted
+
+    inoremap <buffer> <CR> <Esc>:call FinalizarInput()<CR>
+    startinsert
+endfunction
 function! BuscarMode()
     botright 1new
     file [Buscar:]
@@ -303,6 +323,7 @@ function! BuscarMode()
 endfunction
 nnoremap j :call BuscarMode()<CR>
 vnoremap j <Esc>:call BuscarMode()<CR>
+nnoremap e <Esc>:call BuscarMode_full()<CR>
 vnoremap m <Esc>:call BuscarMode()<CR>
 function! ResetNumberMap()
     iunmap l
@@ -349,7 +370,8 @@ nnoremap bm :Clap buffers<CR>
 
 " Historial de archivos recientes
 nnoremap k :Clap history<CR>
-vnoremap m <Del>
+vnoremap m "_d
+vnoremap r <Del>
 nnoremap n viw
 nnoremap <CR>b gg
 nnoremap <CR>m G
@@ -568,6 +590,7 @@ syntax on
 set termguicolors
 colorscheme mariana
 
+" git tool - vim
 function! RemoveLastChar(str)
     let chars = split(a:str, '\zs')
     if !empty(chars)
@@ -582,7 +605,6 @@ function! OpenExplorerInNewTab()
     execute 'Ex ' . fnameescape(l:dir)
 endfunction
 
-"nnoremap l <Esc>:call OpenExplorerInNewTab()<CR>
 function! CrearInput()
     " 1. Crear la ventana
     botright 1new
