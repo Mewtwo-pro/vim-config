@@ -42,7 +42,6 @@ set fillchars+=fold:\
 " nnoremap f :call FonInput()<CR>
 nnoremap i v
 nnoremap a i
-nnoremap y a
 vnoremap n <Esc>:q!<CR>
 function! ResetDefault()
     nnoremap <BS> u
@@ -66,7 +65,7 @@ inoremap <Tab>e $
 inoremap <Tab>r ()<Left>
 inoremap <Tab>z <><Left>
 inoremap <Tab>x &
-inoremap <Tab>c ""<Left>
+inoremap <Tab>h ""<Left>
 inoremap <Tab>i +
 inoremap <Tab>t *
 inoremap <Tab>v -
@@ -78,12 +77,14 @@ inoremap <Tab>j {}<Left>
 inoremap <Tab>g ``<Left>
 inoremap <Tab>p []<Left>
 inoremap <Tab>oq @
+inoremap <Tab>ok __
+inoremap <Tab>oa ::
+inoremap <Tab>oz <<
 inoremap <Tab>om <Esc>viwUea
 inoremap <Tab>u ;
 inoremap <Tab>n \
 inoremap <Tab>m \|
 inoremap <Tab>b !
-inoremap <Tab><Tab> <Right>
 nnoremap u "+yy
 nnoremap w "+p
 vnoremap u "+y<Esc>
@@ -296,6 +297,11 @@ function! ModoBuscarOn()
     nnoremap <Space> N
     echo "buscar on"
 endfunction
+function! ModoBlink()
+    nnoremap <BS> e
+    nnoremap <Space> ge
+    echo "modo blink"
+endfunction
 vnoremap t <Esc>:call ModoBuscarOn()<CR>
 vnoremap v y/<C-r>"<CR>:call ModoBuscarOn()<CR>
 
@@ -323,7 +329,8 @@ function! BuscarMode()
 endfunction
 nnoremap j :call BuscarMode()<CR>
 vnoremap j <Esc>:call BuscarMode()<CR>
-nnoremap e <Esc>:call BuscarMode_full()<CR>
+nnoremap e <Esc>:call ModoBlink()<CR>
+"nnoremap e <Esc>:call BuscarMode_full()<CR>
 vnoremap m <Esc>:call BuscarMode()<CR>
 function! ResetNumberMap()
     iunmap l
@@ -355,6 +362,7 @@ function! NumberMode()
     echo "modo numero "
 endfunction
 inoremap ` <Esc>:call NumberMode()<CR>a
+nnoremap ` a
 nnoremap g<Space> :
 nnoremap l :Ex<CR>
 inoremap <CR> <Esc>vUa
